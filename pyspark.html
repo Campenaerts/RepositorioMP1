@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Pyspark &#8212; Proyecto integrador</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pyspark';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Scikit-learn" href="scikit-learn.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Proyecto integrador - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Proyecto integrador - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="eda.html">Análisis exploratorio de datos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scikit-learn.html">Scikit-learn</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Pyspark</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fpyspark.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/pyspark.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Pyspark</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pyspark">
+<h1>Pyspark<a class="headerlink" href="#pyspark" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">col</span><span class="p">,</span> <span class="n">when</span><span class="p">,</span> <span class="n">isnan</span><span class="p">,</span> <span class="n">isnull</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">stddev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegerType</span><span class="p">,</span> <span class="n">DoubleType</span><span class="p">,</span> <span class="n">StringType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.feature</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringIndexer</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">,</span> <span class="n">VectorAssembler</span><span class="p">,</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultilayerPerceptronClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryClassificationEvaluator</span><span class="p">,</span> <span class="n">MulticlassClassificationEvaluator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.tuning</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossValidator</span><span class="p">,</span> <span class="n">ParamGridBuilder</span><span class="p">,</span> <span class="n">TrainValidationSplit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.stat</span><span class="w"> </span><span class="kn">import</span> <span class="n">Correlation</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span> \
+        <span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s2">&quot;CreditDefaultPrediction&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">master</span><span class="p">(</span><span class="s2">&quot;local[*]&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.sql.adaptive.enabled&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.sql.adaptive.coalescePartitions.enabled&quot;</span><span class="p">,</span> <span class="s2">&quot;true&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.driver.memory&quot;</span><span class="p">,</span> <span class="s2">&quot;4g&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.driver.maxResultSize&quot;</span><span class="p">,</span> <span class="s2">&quot;2g&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.serializer&quot;</span><span class="p">,</span> <span class="s2">&quot;org.apache.spark.serializer.KryoSerializer&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.sql.shuffle.partitions&quot;</span><span class="p">,</span> <span class="s2">&quot;200&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.kryoserializer.buffer.max&quot;</span><span class="p">,</span> <span class="s2">&quot;512m&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spark version:&quot;</span><span class="p">,</span> <span class="n">spark</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spark initialized successfully!&quot;</span><span class="p">)</span>
+
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error initializing Spark: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Trying alternative configuration...&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Configuración alternativa más básica</span>
+    <span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span> \
+        <span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s2">&quot;CreditDefaultPrediction&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">master</span><span class="p">(</span><span class="s2">&quot;local[1]&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.driver.memory&quot;</span><span class="p">,</span> <span class="s2">&quot;2g&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">&quot;spark.kryoserializer.buffer.max&quot;</span><span class="p">,</span> <span class="s2">&quot;512m&quot;</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spark initialized with basic configuration&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spark version:&quot;</span><span class="p">,</span> <span class="n">spark</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Spark version: 4.0.0
+Spark initialized successfully!
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configuraciones</span>
+<span class="n">TEST_SIZE</span> <span class="o">=</span> <span class="mf">0.2</span>
+<span class="n">RANDOM_STATE</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">CV_SPLITS</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="s1">&#39;C:/Users/f1714/Documents/DL/mp1/datos/accepted_2007_to_2018Q4.csv&#39;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inferSchema</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Crear variable target</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">,</span> <span class="n">when</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="s1">&#39;loan_status&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;Charged Off&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">otherwise</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># DIVISIÓN TEMPRANA DE CONJUNTOS (antes de cualquier análisis)</span>
+<span class="n">train_df</span><span class="p">,</span> <span class="n">test_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">randomSplit</span><span class="p">([</span><span class="mi">1</span><span class="o">-</span><span class="n">TEST_SIZE</span><span class="p">,</span> <span class="n">TEST_SIZE</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Distribución de clases en train:&quot;</span><span class="p">)</span>
+<span class="n">train_df</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Distribución de clases en test:&quot;</span><span class="p">)</span>
+<span class="n">test_df</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Distribución de clases en train:
++-------+-------+
+|default|  count|
++-------+-------+
+|      1| 215007|
+|      0|1594151|
++-------+-------+
+
+Distribución de clases en test:
++-------+------+
+|default| count|
++-------+------+
+|      1| 53551|
+|      0|397992|
++-------+------+
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dimensiones de train_df</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dimensiones de train_df: </span><span class="si">{</span><span class="n">train_df</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2"> columnas&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Dimensiones de train_df: 1809158 filas, 152 columnas
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Eliminar columnas con más del 50% de valores nulos (SOLO en train)</span>
+<span class="n">train_count</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+<span class="c1"># Calcular porcentaje de nulos por columna SOLO en train</span>
+<span class="n">null_counts</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="n">count</span><span class="p">(</span><span class="n">when</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">isNull</span><span class="p">()</span> <span class="o">|</span> <span class="n">isnan</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="n">c</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span><span class="p">])</span><span class="o">.</span><span class="n">collect</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">columns_to_drop</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_name</span> <span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span>
+                   <span class="k">if</span> <span class="n">null_counts</span><span class="p">[</span><span class="n">col_name</span><span class="p">]</span> <span class="o">/</span> <span class="n">train_count</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Columnas eliminadas por alto porcentaje de nulos (basado en train): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">columns_to_drop</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Eliminar columnas irrelevantes o que presentan fuga de datos</span>
+<span class="n">irrelevant_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;policy_code&#39;</span><span class="p">,</span> <span class="s1">&#39;loan_status&#39;</span><span class="p">,</span> <span class="s1">&#39;recoveries&#39;</span><span class="p">,</span> <span class="s1">&#39;last_pymnt_d&#39;</span><span class="p">,</span> <span class="s1">&#39;id&#39;</span><span class="p">]</span>
+<span class="n">all_cols_to_drop</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">columns_to_drop</span> <span class="o">+</span> <span class="n">irrelevant_cols</span><span class="p">))</span>
+
+<span class="c1"># Aplicar limpieza a ambos conjuntos</span>
+<span class="n">train_df</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="o">*</span><span class="n">all_cols_to_drop</span><span class="p">)</span>
+<span class="n">test_df</span> <span class="o">=</span> <span class="n">test_df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="o">*</span><span class="n">all_cols_to_drop</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dimensiones después de limpieza:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Train: </span><span class="si">{</span><span class="n">train_df</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2"> columnas&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ERROR:root:Exception while sending command.
+Traceback (most recent call last):
+  File &quot;c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\clientserver.py&quot;, line 535, in send_command
+    answer = smart_decode(self.stream.readline()[:-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\socket.py&quot;, line 706, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupción de una conexión existente por el host remoto
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\java_gateway.py&quot;, line 1038, in send_command
+    response = connection.send_command(command)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\clientserver.py&quot;, line 566, in send_command
+    raise Py4JNetworkError(
+py4j.protocol.Py4JNetworkError: Error while sending or receiving
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">Py4JError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyspark\sql\classic\dataframe.py:443,</span> in <span class="ni">DataFrame.collect</span><span class="nt">(self)</span>
+<span class="g g-Whitespace">    </span><span class="mi">442</span> <span class="k">with</span> <span class="n">SCCallSiteSync</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sc</span><span class="p">):</span>
+<span class="ne">--&gt; </span><span class="mi">443</span>     <span class="n">sock_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jdf</span><span class="o">.</span><span class="n">collectToPython</span><span class="p">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">444</span> <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">_load_from_socket</span><span class="p">(</span><span class="n">sock_info</span><span class="p">,</span> <span class="n">BatchedSerializer</span><span class="p">(</span><span class="n">CPickleSerializer</span><span class="p">())))</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\java_gateway.py:1362,</span> in <span class="ni">JavaMember.__call__</span><span class="nt">(self, *args)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1361</span> <span class="n">answer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gateway_client</span><span class="o">.</span><span class="n">send_command</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1362</span> <span class="n">return_value</span> <span class="o">=</span> <span class="n">get_return_value</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1363</span>     <span class="n">answer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gateway_client</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1365</span> <span class="k">for</span> <span class="n">temp_arg</span> <span class="ow">in</span> <span class="n">temp_args</span><span class="p">:</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyspark\errors\exceptions\captured.py:282,</span> in <span class="ni">capture_sql_exception.&lt;locals&gt;.deco</span><span class="nt">(*a, **kw)</span>
+<span class="g g-Whitespace">    </span><span class="mi">281</span> <span class="k">try</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">282</span>     <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">283</span> <span class="k">except</span> <span class="n">Py4JJavaError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\protocol.py:335,</span> in <span class="ni">get_return_value</span><span class="nt">(answer, gateway_client, target_id, name)</span>
+<span class="g g-Whitespace">    </span><span class="mi">334</span>     <span class="k">else</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">335</span>         <span class="k">raise</span> <span class="n">Py4JError</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">336</span>             <span class="s2">&quot;An error occurred while calling </span><span class="si">{0}{1}{2}</span><span class="s2">&quot;</span><span class="o">.</span>
+<span class="g g-Whitespace">    </span><span class="mi">337</span>             <span class="nb">format</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">338</span> <span class="k">else</span><span class="p">:</span>
+
+<span class="ne">Py4JError</span>: An error occurred while calling o1921.collectToPython
+
+<span class="n">During</span> <span class="n">handling</span> <span class="n">of</span> <span class="n">the</span> <span class="n">above</span> <span class="n">exception</span><span class="p">,</span> <span class="n">another</span> <span class="n">exception</span> <span class="n">occurred</span><span class="p">:</span>
+
+<span class="ne">ConnectionRefusedError</span><span class="g g-Whitespace">                    </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">6</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="c1"># Calcular porcentaje de nulos por columna SOLO en train</span>
+<span class="ne">----&gt; </span><span class="mi">6</span> <span class="n">null_counts</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="n">count</span><span class="p">(</span><span class="n">when</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">isNull</span><span class="p">()</span> <span class="o">|</span> <span class="n">isnan</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="n">c</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span><span class="p">])</span><span class="o">.</span><span class="n">collect</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="g g-Whitespace">      </span><span class="mi">7</span> <span class="n">columns_to_drop</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_name</span> <span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span>
+<span class="g g-Whitespace">      </span><span class="mi">8</span>                    <span class="k">if</span> <span class="n">null_counts</span><span class="p">[</span><span class="n">col_name</span><span class="p">]</span> <span class="o">/</span> <span class="n">train_count</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">]</span>
+<span class="g g-Whitespace">     </span><span class="mi">10</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Columnas eliminadas por alto porcentaje de nulos (basado en train): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">columns_to_drop</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyspark\sql\classic\dataframe.py:442,</span> in <span class="ni">DataFrame.collect</span><span class="nt">(self)</span>
+<span class="g g-Whitespace">    </span><span class="mi">441</span> <span class="k">def</span><span class="w"> </span><span class="nf">collect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Row</span><span class="p">]:</span>
+<span class="ne">--&gt; </span><span class="mi">442</span>     <span class="k">with</span> <span class="n">SCCallSiteSync</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_sc</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">443</span>         <span class="n">sock_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jdf</span><span class="o">.</span><span class="n">collectToPython</span><span class="p">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">444</span>     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">_load_from_socket</span><span class="p">(</span><span class="n">sock_info</span><span class="p">,</span> <span class="n">BatchedSerializer</span><span class="p">(</span><span class="n">CPickleSerializer</span><span class="p">())))</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\pyspark\traceback_utils.py:81,</span> in <span class="ni">SCCallSiteSync.__exit__</span><span class="nt">(self, type, value, tb)</span>
+<span class="g g-Whitespace">     </span><span class="mi">79</span> <span class="n">SCCallSiteSync</span><span class="o">.</span><span class="n">_spark_stack_depth</span> <span class="o">-=</span> <span class="mi">1</span>
+<span class="g g-Whitespace">     </span><span class="mi">80</span> <span class="k">if</span> <span class="n">SCCallSiteSync</span><span class="o">.</span><span class="n">_spark_stack_depth</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="ne">---&gt; </span><span class="mi">81</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_context</span><span class="o">.</span><span class="n">_jsc</span><span class="o">.</span><span class="n">setCallSite</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\java_gateway.py:1361,</span> in <span class="ni">JavaMember.__call__</span><span class="nt">(self, *args)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1354</span> <span class="n">args_command</span><span class="p">,</span> <span class="n">temp_args</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_args</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1356</span> <span class="n">command</span> <span class="o">=</span> <span class="n">proto</span><span class="o">.</span><span class="n">CALL_COMMAND_NAME</span> <span class="o">+</span>\
+<span class="g g-Whitespace">   </span><span class="mi">1357</span>     <span class="bp">self</span><span class="o">.</span><span class="n">command_header</span> <span class="o">+</span>\
+<span class="g g-Whitespace">   </span><span class="mi">1358</span>     <span class="n">args_command</span> <span class="o">+</span>\
+<span class="g g-Whitespace">   </span><span class="mi">1359</span>     <span class="n">proto</span><span class="o">.</span><span class="n">END_COMMAND_PART</span>
+<span class="ne">-&gt; </span><span class="mi">1361</span> <span class="n">answer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gateway_client</span><span class="o">.</span><span class="n">send_command</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1362</span> <span class="n">return_value</span> <span class="o">=</span> <span class="n">get_return_value</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1363</span>     <span class="n">answer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gateway_client</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1365</span> <span class="k">for</span> <span class="n">temp_arg</span> <span class="ow">in</span> <span class="n">temp_args</span><span class="p">:</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\java_gateway.py:1036,</span> in <span class="ni">GatewayClient.send_command</span><span class="nt">(self, command, retry, binary)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1015</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">retry</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">1016</span><span class="w">     </span><span class="sd">&quot;&quot;&quot;Sends a command to the JVM. This method is not intended to be</span>
+<span class="g g-Whitespace">   </span><span class="mi">1017</span><span class="sd">        called directly by Py4J users. It is usually called by</span>
+<span class="g g-Whitespace">   </span><span class="mi">1018</span><span class="sd">        :class:`JavaMember` instances.</span>
+<span class="sd">   (...)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1034</span><span class="sd">      if `binary` is `True`.</span>
+<span class="g g-Whitespace">   </span><span class="mi">1035</span><span class="sd">     &quot;&quot;&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1036</span>     <span class="n">connection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_connection</span><span class="p">()</span>
+<span class="g g-Whitespace">   </span><span class="mi">1037</span>     <span class="k">try</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1038</span>         <span class="n">response</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">send_command</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\clientserver.py:284,</span> in <span class="ni">JavaClient._get_connection</span><span class="nt">(self)</span>
+<span class="g g-Whitespace">    </span><span class="mi">281</span>     <span class="k">pass</span>
+<span class="g g-Whitespace">    </span><span class="mi">283</span> <span class="k">if</span> <span class="n">connection</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">connection</span><span class="o">.</span><span class="n">socket</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">284</span>     <span class="n">connection</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_new_connection</span><span class="p">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">285</span> <span class="k">return</span> <span class="n">connection</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\clientserver.py:291,</span> in <span class="ni">JavaClient._create_new_connection</span><span class="nt">(self)</span>
+<span class="g g-Whitespace">    </span><span class="mi">287</span> <span class="k">def</span><span class="w"> </span><span class="nf">_create_new_connection</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">288</span>     <span class="n">connection</span> <span class="o">=</span> <span class="n">ClientServerConnection</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">289</span>         <span class="bp">self</span><span class="o">.</span><span class="n">java_parameters</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">python_parameters</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">290</span>         <span class="bp">self</span><span class="o">.</span><span class="n">gateway_property</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">291</span>     <span class="n">connection</span><span class="o">.</span><span class="n">connect_to_java_server</span><span class="p">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">292</span>     <span class="bp">self</span><span class="o">.</span><span class="n">set_thread_connection</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">293</span>     <span class="k">return</span> <span class="n">connection</span>
+
+<span class="nn">File c:\Users\f1714\AppData\Local\Programs\Python\Python311\Lib\site-packages\py4j\clientserver.py:438,</span> in <span class="ni">ClientServerConnection.connect_to_java_server</span><span class="nt">(self)</span>
+<span class="g g-Whitespace">    </span><span class="mi">435</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ssl_context</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">436</span>     <span class="bp">self</span><span class="o">.</span><span class="n">socket</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ssl_context</span><span class="o">.</span><span class="n">wrap_socket</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">437</span>         <span class="bp">self</span><span class="o">.</span><span class="n">socket</span><span class="p">,</span> <span class="n">server_hostname</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">java_address</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">438</span> <span class="bp">self</span><span class="o">.</span><span class="n">socket</span><span class="o">.</span><span class="n">connect</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">java_address</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">java_port</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">439</span> <span class="bp">self</span><span class="o">.</span><span class="n">stream</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">socket</span><span class="o">.</span><span class="n">makefile</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">440</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_connected</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="ne">ConnectionRefusedError</span>: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Selección de variables numéricas (hecho en la parte de Scikit_learn)</span>
+<span class="n">numeric_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;last_fico_range_low&#39;</span><span class="p">,</span> <span class="s1">&#39;total_rec_late_fee&#39;</span><span class="p">,</span> <span class="s1">&#39;fico_range_low&#39;</span><span class="p">,</span> <span class="s1">&#39;total_bc_limit&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;all_util&#39;</span><span class="p">,</span> <span class="s1">&#39;last_pymnt_amnt&#39;</span><span class="p">,</span> <span class="s1">&#39;int_rate&#39;</span><span class="p">,</span> <span class="s1">&#39;out_prncp&#39;</span><span class="p">,</span>
+                         <span class="s1">&#39;collection_recovery_fee&#39;</span><span class="p">,</span> <span class="s1">&#39;last_fico_range_high&#39;</span><span class="p">,</span> <span class="s1">&#39;total_pymnt&#39;</span><span class="p">]</span>
+
+<span class="n">categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;term&#39;</span><span class="p">,</span> <span class="s1">&#39;grade&#39;</span><span class="p">,</span> <span class="s1">&#39;sub_grade&#39;</span><span class="p">,</span> <span class="s1">&#39;emp_title&#39;</span><span class="p">,</span> <span class="s1">&#39;emp_length&#39;</span><span class="p">,</span> <span class="s1">&#39;home_ownership&#39;</span><span class="p">,</span>
+                    <span class="s1">&#39;verification_status&#39;</span><span class="p">,</span> <span class="s1">&#39;issue_d&#39;</span><span class="p">,</span> <span class="s1">&#39;pymnt_plan&#39;</span><span class="p">,</span> <span class="s1">&#39;purpose&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">,</span>
+                    <span class="s1">&#39;addr_state&#39;</span><span class="p">,</span> <span class="s1">&#39;earliest_cr_line&#39;</span><span class="p">,</span> <span class="s1">&#39;initial_list_status&#39;</span><span class="p">,</span> <span class="s1">&#39;last_credit_pull_d&#39;</span><span class="p">,</span>
+                    <span class="s1">&#39;application_type&#39;</span><span class="p">,</span> <span class="s1">&#39;hardship_flag&#39;</span><span class="p">,</span> <span class="s1">&#39;disbursement_method&#39;</span><span class="p">,</span> <span class="s1">&#39;debt_settlement_flag&#39;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variables numéricas seleccionadas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">numeric_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variables categóricas seleccionadas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">categorical_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Marcar las columnas seleccionadas como numéricas</span>
+<span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="n">numeric_cols</span><span class="p">:</span>
+    <span class="n">train_df</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="n">col_name</span><span class="p">,</span> <span class="n">col</span><span class="p">(</span><span class="n">col_name</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">DoubleType</span><span class="p">()))</span>
+    <span class="n">test_df</span> <span class="o">=</span> <span class="n">test_df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="n">col_name</span><span class="p">,</span> <span class="n">col</span><span class="p">(</span><span class="n">col_name</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">DoubleType</span><span class="p">()))</span>
+
+<span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="n">categorical_cols</span><span class="p">:</span>
+    <span class="n">train_df</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="n">col_name</span><span class="p">,</span> <span class="n">col</span><span class="p">(</span><span class="n">col_name</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">StringType</span><span class="p">()))</span>
+    <span class="n">test_df</span> <span class="o">=</span> <span class="n">test_df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="n">col_name</span><span class="p">,</span> <span class="n">col</span><span class="p">(</span><span class="n">col_name</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">StringType</span><span class="p">()))</span>
+
+<span class="c1"># Eliminar las demás columnas</span>
+<span class="n">train_df</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">col_name</span> <span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">col_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">numeric_cols</span> <span class="o">+</span> <span class="n">categorical_cols</span> <span class="o">+</span> <span class="p">[</span><span class="s1">&#39;default&#39;</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Variables numéricas seleccionadas: 11
+Variables categóricas seleccionadas: 19
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">train_df</span><span class="o">.</span><span class="n">printSchema</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>root
+ |-- term: string (nullable = true)
+ |-- int_rate: double (nullable = true)
+ |-- grade: string (nullable = true)
+ |-- sub_grade: string (nullable = true)
+ |-- emp_title: string (nullable = true)
+ |-- emp_length: string (nullable = true)
+ |-- home_ownership: string (nullable = true)
+ |-- verification_status: string (nullable = true)
+ |-- issue_d: string (nullable = true)
+ |-- pymnt_plan: string (nullable = true)
+ |-- purpose: string (nullable = true)
+ |-- title: string (nullable = true)
+ |-- addr_state: string (nullable = true)
+ |-- earliest_cr_line: string (nullable = true)
+ |-- fico_range_low: double (nullable = true)
+ |-- initial_list_status: string (nullable = true)
+ |-- out_prncp: double (nullable = true)
+ |-- total_pymnt: double (nullable = true)
+ |-- total_rec_late_fee: double (nullable = true)
+ |-- collection_recovery_fee: double (nullable = true)
+ |-- last_pymnt_amnt: double (nullable = true)
+ |-- last_credit_pull_d: string (nullable = true)
+ |-- last_fico_range_high: double (nullable = true)
+ |-- last_fico_range_low: double (nullable = true)
+ |-- application_type: string (nullable = true)
+ |-- all_util: double (nullable = true)
+ |-- total_bc_limit: double (nullable = true)
+ |-- hardship_flag: string (nullable = true)
+ |-- disbursement_method: string (nullable = true)
+ |-- debt_settlement_flag: string (nullable = true)
+ |-- default: integer (nullable = false)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Crear pipeline de preprocesamiento</span>
+<span class="n">stages</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="c1"># StringIndexer para variables categóricas</span>
+<span class="n">string_indexers</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="n">categorical_cols</span><span class="p">:</span>
+    <span class="n">indexer</span> <span class="o">=</span> <span class="n">StringIndexer</span><span class="p">(</span><span class="n">inputCol</span><span class="o">=</span><span class="n">col_name</span><span class="p">,</span> <span class="n">outputCol</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col_name</span><span class="si">}</span><span class="s2">_indexed&quot;</span><span class="p">,</span> <span class="n">handleInvalid</span><span class="o">=</span><span class="s2">&quot;keep&quot;</span><span class="p">)</span>
+    <span class="n">string_indexers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">indexer</span><span class="p">)</span>
+    <span class="n">stages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">indexer</span><span class="p">)</span>
+
+<span class="c1"># OneHotEncoder para variables categóricas indexadas</span>
+<span class="n">indexed_categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_indexed&quot;</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">categorical_cols</span><span class="p">]</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">inputCols</span><span class="o">=</span><span class="n">indexed_categorical_cols</span><span class="p">,</span>
+                       <span class="n">outputCols</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_encoded&quot;</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">categorical_cols</span><span class="p">],</span>
+                       <span class="n">handleInvalid</span><span class="o">=</span><span class="s2">&quot;keep&quot;</span><span class="p">)</span>
+<span class="n">stages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">encoder</span><span class="p">)</span>
+
+<span class="c1"># VectorAssembler para combinar todas las features</span>
+<span class="n">encoded_categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_encoded&quot;</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">categorical_cols</span><span class="p">]</span>
+<span class="n">all_feature_cols</span> <span class="o">=</span> <span class="n">numeric_cols</span> <span class="o">+</span> <span class="n">encoded_categorical_cols</span>
+
+<span class="n">assembler</span> <span class="o">=</span> <span class="n">VectorAssembler</span><span class="p">(</span><span class="n">inputCols</span><span class="o">=</span><span class="n">all_feature_cols</span><span class="p">,</span> <span class="n">outputCol</span><span class="o">=</span><span class="s2">&quot;assembled_features&quot;</span><span class="p">,</span> <span class="n">handleInvalid</span><span class="o">=</span><span class="s2">&quot;skip&quot;</span><span class="p">)</span>
+<span class="n">stages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">assembler</span><span class="p">)</span>
+
+<span class="c1"># StandardScaler para normalizar</span>
+<span class="n">scaler</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">(</span><span class="n">inputCol</span><span class="o">=</span><span class="s2">&quot;assembled_features&quot;</span><span class="p">,</span> <span class="n">outputCol</span><span class="o">=</span><span class="s2">&quot;features&quot;</span><span class="p">,</span> <span class="n">withStd</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">withMean</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">stages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">scaler</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Crear pipeline de preprocesamiento</span>
+<span class="n">preprocessing_pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">stages</span><span class="o">=</span><span class="n">stages</span><span class="p">)</span>
+
+<span class="c1"># Ajustar pipeline con datos de entrenamiento</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ajustando pipeline de preprocesamiento...&quot;</span><span class="p">)</span>
+<span class="n">preprocessing_model</span> <span class="o">=</span> <span class="n">preprocessing_pipeline</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_df</span><span class="p">)</span>
+
+<span class="c1"># Transformar datos</span>
+<span class="n">train_prepared</span> <span class="o">=</span> <span class="n">preprocessing_model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">train_df</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;features&quot;</span><span class="p">,</span> <span class="s2">&quot;default&quot;</span><span class="p">)</span>
+<span class="n">test_prepared</span> <span class="o">=</span> <span class="n">preprocessing_model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test_df</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;features&quot;</span><span class="p">,</span> <span class="s2">&quot;default&quot;</span><span class="p">)</span>
+
+<span class="c1"># Cachear datos preparados</span>
+<span class="n">train_prepared</span><span class="o">.</span><span class="n">cache</span><span class="p">()</span>
+<span class="n">test_prepared</span><span class="o">.</span><span class="n">cache</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Datos de entrenamiento preparados: </span><span class="si">{</span><span class="n">train_prepared</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Datos de test preparados: </span><span class="si">{</span><span class="n">test_prepared</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ajustando pipeline de preprocesamiento...
+Datos de entrenamiento preparados: 552588 filas
+Datos de test preparados: 138186 filas
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configurar MultilayerPerceptronClassifier</span>
+<span class="c1"># Obtener número de features</span>
+<span class="n">sample_features</span> <span class="o">=</span> <span class="n">train_prepared</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;features&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<span class="n">num_features</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample_features</span><span class="p">[</span><span class="s2">&quot;features&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Número de features: </span><span class="si">{</span><span class="n">num_features</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Definir arquitecturas de red</span>
+<span class="n">layer_configs</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="n">num_features</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>      <span class="c1"># Red pequeña</span>
+    <span class="p">[</span><span class="n">num_features</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>      <span class="c1"># Red mediana</span>
+    <span class="p">[</span><span class="n">num_features</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>     <span class="c1"># Red grande</span>
+<span class="p">]</span>
+
+<span class="c1"># Crear MLP classifier</span>
+<span class="n">mlp</span> <span class="o">=</span> <span class="n">MultilayerPerceptronClassifier</span><span class="p">(</span><span class="n">featuresCol</span><span class="o">=</span><span class="s2">&quot;features&quot;</span><span class="p">,</span> <span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+
+<span class="c1"># Configurar grid de parámetros</span>
+<span class="n">paramGrid</span> <span class="o">=</span> <span class="n">ParamGridBuilder</span><span class="p">()</span> \
+    <span class="o">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">mlp</span><span class="o">.</span><span class="n">layers</span><span class="p">,</span> <span class="n">layer_configs</span><span class="p">)</span> \
+    <span class="o">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">mlp</span><span class="o">.</span><span class="n">stepSize</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">])</span> \
+    <span class="o">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">mlp</span><span class="o">.</span><span class="n">maxIter</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">])</span> \
+    <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total de combinaciones de parámetros: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">paramGrid</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Configurar evaluador</span>
+<span class="n">evaluator</span> <span class="o">=</span> <span class="n">BinaryClassificationEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">&quot;areaUnderROC&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Número de features: 207082
+Total de combinaciones de parámetros: 18
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Usar TrainValidationSplit para ser más eficiente (en lugar de CrossValidator)</span>
+<span class="n">tvs</span> <span class="o">=</span> <span class="n">TrainValidationSplit</span><span class="p">(</span><span class="n">estimator</span><span class="o">=</span><span class="n">mlp</span><span class="p">,</span>
+                          <span class="n">estimatorParamMaps</span><span class="o">=</span><span class="n">paramGrid</span><span class="p">,</span>
+                          <span class="n">evaluator</span><span class="o">=</span><span class="n">evaluator</span><span class="p">,</span>
+                          <span class="n">trainRatio</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+                          <span class="n">seed</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Entrenar modelo</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Iniciando búsqueda de hiperparámetros...&quot;</span><span class="p">)</span>
+<span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">tvs</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_prepared</span><span class="p">)</span>
+
+<span class="n">train_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de entrenamiento: </span><span class="si">{</span><span class="n">train_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> segundos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Iniciando búsqueda de hiperparámetros...
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">Py4JJavaError</span><span class="g g-Whitespace">                             </span>Traceback (most recent call last)
+<span class="nn">/tmp/ipython-input-3179095599.py</span> in <span class="ni">&lt;cell line: 0&gt;</span><span class="nt">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> 
+<span class="ne">----&gt; </span><span class="mi">5</span> <span class="n">model</span> <span class="o">=</span> <span class="n">tvs</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_prepared</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">6</span> 
+<span class="g g-Whitespace">      </span><span class="mi">7</span> <span class="n">train_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/base.py</span> in <span class="ni">fit</span><span class="nt">(self, dataset, params)</span>
+<span class="g g-Whitespace">    </span><span class="mi">203</span>                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">.</span><span class="n">_fit</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">204</span>             <span class="k">else</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">205</span>                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fit</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">206</span>         <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">207</span>             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/tuning.py</span> in <span class="ni">_fit</span><span class="nt">(self, dataset)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1462</span>         <span class="n">pool</span> <span class="o">=</span> <span class="n">ThreadPool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getParallelism</span><span class="p">(),</span> <span class="n">numModels</span><span class="p">))</span>
+<span class="g g-Whitespace">   </span><span class="mi">1463</span>         <span class="n">metrics</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">numModels</span>
+<span class="ne">-&gt; </span><span class="mi">1464</span>         <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="n">subModel</span> <span class="ow">in</span> <span class="n">pool</span><span class="o">.</span><span class="n">imap_unordered</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">f</span><span class="p">(),</span> <span class="n">tasks</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">1465</span>             <span class="n">metrics</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">metric</span>
+<span class="g g-Whitespace">   </span><span class="mi">1466</span>             <span class="k">if</span> <span class="n">collectSubModelsParam</span><span class="p">:</span>
+
+<span class="nn">/usr/lib/python3.12/multiprocessing/pool.py</span> in <span class="ni">next</span><span class="nt">(self, timeout)</span>
+<span class="g g-Whitespace">    </span><span class="mi">871</span>         <span class="k">if</span> <span class="n">success</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">872</span>             <span class="k">return</span> <span class="n">value</span>
+<span class="ne">--&gt; </span><span class="mi">873</span>         <span class="k">raise</span> <span class="n">value</span>
+<span class="g g-Whitespace">    </span><span class="mi">874</span> 
+<span class="g g-Whitespace">    </span><span class="mi">875</span>     <span class="fm">__next__</span> <span class="o">=</span> <span class="nb">next</span>                    <span class="c1"># XXX</span>
+
+<span class="nn">/usr/lib/python3.12/multiprocessing/pool.py</span> in <span class="ni">worker</span><span class="nt">(inqueue, outqueue, initializer, initargs, maxtasks, wrap_exception)</span>
+<span class="g g-Whitespace">    </span><span class="mi">123</span>         <span class="n">job</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">func</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwds</span> <span class="o">=</span> <span class="n">task</span>
+<span class="g g-Whitespace">    </span><span class="mi">124</span>         <span class="k">try</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">125</span>             <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">126</span>         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">127</span>             <span class="k">if</span> <span class="n">wrap_exception</span> <span class="ow">and</span> <span class="n">func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_helper_reraises_exception</span><span class="p">:</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/tuning.py</span> in <span class="ni">&lt;lambda&gt;</span><span class="nt">(f)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1462</span>         <span class="n">pool</span> <span class="o">=</span> <span class="n">ThreadPool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">getParallelism</span><span class="p">(),</span> <span class="n">numModels</span><span class="p">))</span>
+<span class="g g-Whitespace">   </span><span class="mi">1463</span>         <span class="n">metrics</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">numModels</span>
+<span class="ne">-&gt; </span><span class="mi">1464</span>         <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="n">subModel</span> <span class="ow">in</span> <span class="n">pool</span><span class="o">.</span><span class="n">imap_unordered</span><span class="p">(</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">f</span><span class="p">(),</span> <span class="n">tasks</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">1465</span>             <span class="n">metrics</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">metric</span>
+<span class="g g-Whitespace">   </span><span class="mi">1466</span>             <span class="k">if</span> <span class="n">collectSubModelsParam</span><span class="p">:</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/util.py</span> in <span class="ni">wrapped</span><span class="nt">(*args, **kwargs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">340</span>             <span class="k">assert</span> <span class="n">SparkContext</span><span class="o">.</span><span class="n">_active_spark_context</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="g g-Whitespace">    </span><span class="mi">341</span>             <span class="n">SparkContext</span><span class="o">.</span><span class="n">_active_spark_context</span><span class="o">.</span><span class="n">_jsc</span><span class="o">.</span><span class="n">sc</span><span class="p">()</span><span class="o">.</span><span class="n">setLocalProperties</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">342</span>             <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">343</span> 
+<span class="g g-Whitespace">    </span><span class="mi">344</span>         <span class="k">return</span> <span class="n">wrapped</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/tuning.py</span> in <span class="ni">singleTask</span><span class="nt">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">111</span> 
+<span class="g g-Whitespace">    </span><span class="mi">112</span>     <span class="k">def</span><span class="w"> </span><span class="nf">singleTask</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">Transformer</span><span class="p">]:</span>
+<span class="ne">--&gt; </span><span class="mi">113</span>         <span class="n">index</span><span class="p">,</span> <span class="n">model</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">modelIter</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">114</span>         <span class="c1"># TODO: duplicate evaluator to take extra params from input</span>
+<span class="g g-Whitespace">    </span><span class="mi">115</span>         <span class="c1">#  Note: Supporting tuning params in evaluator need update method</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/base.py</span> in <span class="ni">__next__</span><span class="nt">(self)</span>
+<span class="g g-Whitespace">     </span><span class="mi">96</span>                 <span class="k">raise</span> <span class="ne">StopIteration</span><span class="p">(</span><span class="s2">&quot;No models remaining.&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">     </span><span class="mi">97</span>             <span class="bp">self</span><span class="o">.</span><span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="ne">---&gt; </span><span class="mi">98</span>         <span class="k">return</span> <span class="n">index</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fitSingleModel</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+<span class="g g-Whitespace">     </span><span class="mi">99</span> 
+<span class="g g-Whitespace">    </span><span class="mi">100</span>     <span class="k">def</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">M</span><span class="p">]:</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/base.py</span> in <span class="ni">fitSingleModel</span><span class="nt">(index)</span>
+<span class="g g-Whitespace">    </span><span class="mi">154</span> 
+<span class="g g-Whitespace">    </span><span class="mi">155</span>         <span class="k">def</span><span class="w"> </span><span class="nf">fitSingleModel</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">M</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">156</span>             <span class="k">return</span> <span class="n">estimator</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">paramMaps</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+<span class="g g-Whitespace">    </span><span class="mi">157</span> 
+<span class="g g-Whitespace">    </span><span class="mi">158</span>         <span class="k">return</span> <span class="n">_FitMultipleIterator</span><span class="p">(</span><span class="n">fitSingleModel</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">paramMaps</span><span class="p">))</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/base.py</span> in <span class="ni">fit</span><span class="nt">(self, dataset, params)</span>
+<span class="g g-Whitespace">    </span><span class="mi">201</span>         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">202</span>             <span class="k">if</span> <span class="n">params</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">203</span>                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">.</span><span class="n">_fit</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">204</span>             <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">205</span>                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fit</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/wrapper.py</span> in <span class="ni">_fit</span><span class="nt">(self, dataset)</span>
+<span class="g g-Whitespace">    </span><span class="mi">379</span> 
+<span class="g g-Whitespace">    </span><span class="mi">380</span>     <span class="k">def</span><span class="w"> </span><span class="nf">_fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JM</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">381</span>         <span class="n">java_model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fit_java</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">382</span>         <span class="n">model</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_model</span><span class="p">(</span><span class="n">java_model</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">383</span>         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copyValues</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/ml/wrapper.py</span> in <span class="ni">_fit_java</span><span class="nt">(self, dataset)</span>
+<span class="g g-Whitespace">    </span><span class="mi">376</span> 
+<span class="g g-Whitespace">    </span><span class="mi">377</span>         <span class="bp">self</span><span class="o">.</span><span class="n">_transfer_params_to_java</span><span class="p">()</span>
+<span class="ne">--&gt; </span><span class="mi">378</span>         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_java_obj</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">_jdf</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">379</span> 
+<span class="g g-Whitespace">    </span><span class="mi">380</span>     <span class="k">def</span><span class="w"> </span><span class="nf">_fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dataset</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JM</span><span class="p">:</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/py4j/java_gateway.py</span> in <span class="ni">__call__</span><span class="nt">(self, *args)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1320</span> 
+<span class="g g-Whitespace">   </span><span class="mi">1321</span>         <span class="n">answer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gateway_client</span><span class="o">.</span><span class="n">send_command</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1322</span>         <span class="n">return_value</span> <span class="o">=</span> <span class="n">get_return_value</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1323</span>             <span class="n">answer</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gateway_client</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1324</span> 
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/pyspark/errors/exceptions/captured.py</span> in <span class="ni">deco</span><span class="nt">(*a, **kw)</span>
+<span class="g g-Whitespace">    </span><span class="mi">177</span>     <span class="k">def</span><span class="w"> </span><span class="nf">deco</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">178</span>         <span class="k">try</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">179</span>             <span class="k">return</span> <span class="n">f</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">180</span>         <span class="k">except</span> <span class="n">Py4JJavaError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">181</span>             <span class="n">converted</span> <span class="o">=</span> <span class="n">convert_exception</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">java_exception</span><span class="p">)</span>
+
+<span class="nn">/usr/local/lib/python3.12/dist-packages/py4j/protocol.py</span> in <span class="ni">get_return_value</span><span class="nt">(answer, gateway_client, target_id, name)</span>
+<span class="g g-Whitespace">    </span><span class="mi">324</span>             <span class="n">value</span> <span class="o">=</span> <span class="n">OUTPUT_CONVERTER</span><span class="p">[</span><span class="nb">type</span><span class="p">](</span><span class="n">answer</span><span class="p">[</span><span class="mi">2</span><span class="p">:],</span> <span class="n">gateway_client</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">325</span>             <span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">REFERENCE_TYPE</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">326</span>                 <span class="k">raise</span> <span class="n">Py4JJavaError</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">327</span>                     <span class="s2">&quot;An error occurred while calling </span><span class="si">{0}{1}{2}</span><span class="s2">.</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span>
+<span class="g g-Whitespace">    </span><span class="mi">328</span>                     <span class="nb">format</span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span>
+
+<span class="ne">Py4JJavaError</span>: An error occurred while calling o3779.fit.
+<span class="p">:</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">SparkException</span><span class="p">:</span> <span class="n">Job</span> <span class="n">aborted</span> <span class="n">due</span> <span class="n">to</span> <span class="n">stage</span> <span class="n">failure</span><span class="p">:</span> <span class="n">Task</span> <span class="mi">2</span> <span class="ow">in</span> <span class="n">stage</span> <span class="mf">90.0</span> <span class="n">failed</span> <span class="mi">1</span> <span class="n">times</span><span class="p">,</span> <span class="n">most</span> <span class="n">recent</span> <span class="n">failure</span><span class="p">:</span> <span class="n">Lost</span> <span class="n">task</span> <span class="mf">2.0</span> <span class="ow">in</span> <span class="n">stage</span> <span class="mf">90.0</span> <span class="p">(</span><span class="n">TID</span> <span class="mi">224</span><span class="p">)</span> <span class="p">(</span><span class="mf">8389028e91</span><span class="n">cb</span> <span class="n">executor</span> <span class="n">driver</span><span class="p">):</span> <span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">OutOfMemoryError</span><span class="p">:</span> <span class="n">Java</span> <span class="n">heap</span> <span class="n">space</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">ann</span><span class="o">.</span><span class="n">DataStacker</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">stack</span><span class="err">$</span><span class="mi">3</span><span class="p">(</span><span class="n">Layer</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">662</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">ann</span><span class="o">.</span><span class="n">DataStacker</span><span class="err">$$</span><span class="n">Lambda</span><span class="err">$</span><span class="mi">4517</span><span class="o">/</span><span class="mh">0x0000000841a8c040</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Unknown</span> <span class="n">Source</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">Iterator</span><span class="err">$$</span><span class="n">anon</span><span class="err">$</span><span class="mf">10.</span><span class="n">next</span><span class="p">(</span><span class="n">Iterator</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">461</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">Iterator</span><span class="err">$$</span><span class="n">anon</span><span class="err">$</span><span class="mf">10.</span><span class="n">next</span><span class="p">(</span><span class="n">Iterator</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">461</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">putIterator</span><span class="p">(</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">224</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">putIteratorAsValues</span><span class="p">(</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">302</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">doPutIterator</span><span class="err">$</span><span class="mi">1</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1597</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="err">$$</span><span class="n">Lambda</span><span class="err">$</span><span class="mi">2338</span><span class="o">/</span><span class="mh">0x000000084104b840</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Unknown</span> <span class="n">Source</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">org</span><span class="err">$</span><span class="n">apache</span><span class="err">$</span><span class="n">spark</span><span class="err">$</span><span class="n">storage</span><span class="err">$</span><span class="n">BlockManager</span><span class="err">$$</span><span class="n">doPut</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1524</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">doPutIterator</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1588</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">getOrElseUpdate</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1389</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">getOrElseUpdateRDDBlock</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1343</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">rdd</span><span class="o">.</span><span class="n">RDD</span><span class="o">.</span><span class="n">getOrCompute</span><span class="p">(</span><span class="n">RDD</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">379</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">rdd</span><span class="o">.</span><span class="n">RDD</span><span class="o">.</span><span class="n">iterator</span><span class="p">(</span><span class="n">RDD</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">329</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">ResultTask</span><span class="o">.</span><span class="n">runTask</span><span class="p">(</span><span class="n">ResultTask</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">93</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">TaskContext</span><span class="o">.</span><span class="n">runTaskWithListeners</span><span class="p">(</span><span class="n">TaskContext</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">166</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">Task</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Task</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">141</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">Executor</span><span class="err">$</span><span class="n">TaskRunner</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">run</span><span class="err">$</span><span class="mi">4</span><span class="p">(</span><span class="n">Executor</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">620</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">Executor</span><span class="err">$</span><span class="n">TaskRunner</span><span class="err">$$</span><span class="n">Lambda</span><span class="err">$</span><span class="mi">2735</span><span class="o">/</span><span class="mh">0x00000008411f7040</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Unknown</span> <span class="n">Source</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">tryWithSafeFinally</span><span class="p">(</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">64</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">tryWithSafeFinally</span><span class="err">$</span><span class="p">(</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">61</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">Utils</span><span class="err">$</span><span class="o">.</span><span class="n">tryWithSafeFinally</span><span class="p">(</span><span class="n">Utils</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">94</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">Executor</span><span class="err">$</span><span class="n">TaskRunner</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Executor</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">623</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">concurrent</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="o">.</span><span class="n">runWorker</span><span class="p">(</span><span class="n">ThreadPoolExecutor</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">1128</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">concurrent</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="err">$</span><span class="n">Worker</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ThreadPoolExecutor</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">628</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">Thread</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Thread</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">829</span><span class="p">)</span>
+
+<span class="n">Driver</span> <span class="n">stacktrace</span><span class="p">:</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">failJobAndIndependentStages</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2856</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">abortStage</span><span class="err">$</span><span class="mi">2</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2792</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">abortStage</span><span class="err">$</span><span class="mi">2</span><span class="err">$</span><span class="n">adapted</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2791</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">mutable</span><span class="o">.</span><span class="n">ResizableArray</span><span class="o">.</span><span class="n">foreach</span><span class="p">(</span><span class="n">ResizableArray</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">62</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">mutable</span><span class="o">.</span><span class="n">ResizableArray</span><span class="o">.</span><span class="n">foreach</span><span class="err">$</span><span class="p">(</span><span class="n">ResizableArray</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">55</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">mutable</span><span class="o">.</span><span class="n">ArrayBuffer</span><span class="o">.</span><span class="n">foreach</span><span class="p">(</span><span class="n">ArrayBuffer</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">49</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">abortStage</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2791</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">handleTaskSetFailed</span><span class="err">$</span><span class="mi">1</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1247</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">handleTaskSetFailed</span><span class="err">$</span><span class="mi">1</span><span class="err">$</span><span class="n">adapted</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1247</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">Option</span><span class="o">.</span><span class="n">foreach</span><span class="p">(</span><span class="n">Option</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">407</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">handleTaskSetFailed</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1247</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGSchedulerEventProcessLoop</span><span class="o">.</span><span class="n">doOnReceive</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">3060</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGSchedulerEventProcessLoop</span><span class="o">.</span><span class="n">onReceive</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2994</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGSchedulerEventProcessLoop</span><span class="o">.</span><span class="n">onReceive</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2983</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">EventLoop</span><span class="err">$$</span><span class="n">anon</span><span class="err">$</span><span class="mf">1.</span><span class="n">run</span><span class="p">(</span><span class="n">EventLoop</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">49</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">runJob</span><span class="p">(</span><span class="n">DAGScheduler</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">989</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">runJob</span><span class="p">(</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2398</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">runJob</span><span class="p">(</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2419</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">runJob</span><span class="p">(</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2438</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">runJob</span><span class="p">(</span><span class="n">SparkContext</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">2463</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">rdd</span><span class="o">.</span><span class="n">RDD</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">RDD</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1296</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">mllib</span><span class="o">.</span><span class="n">optimization</span><span class="o">.</span><span class="n">LBFGS</span><span class="err">$</span><span class="o">.</span><span class="n">runLBFGS</span><span class="p">(</span><span class="n">LBFGS</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">195</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">mllib</span><span class="o">.</span><span class="n">optimization</span><span class="o">.</span><span class="n">LBFGS</span><span class="o">.</span><span class="n">optimizeWithLossReturned</span><span class="p">(</span><span class="n">LBFGS</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">154</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">ann</span><span class="o">.</span><span class="n">FeedForwardTrainer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">Layer</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">855</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">MultilayerPerceptronClassifier</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">train</span><span class="err">$</span><span class="mi">1</span><span class="p">(</span><span class="n">MultilayerPerceptronClassifier</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">233</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">Instrumentation</span><span class="err">$</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">instrumented</span><span class="err">$</span><span class="mi">1</span><span class="p">(</span><span class="n">Instrumentation</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">191</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">Try</span><span class="err">$</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Try</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">213</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">Instrumentation</span><span class="err">$</span><span class="o">.</span><span class="n">instrumented</span><span class="p">(</span><span class="n">Instrumentation</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">191</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">MultilayerPerceptronClassifier</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">MultilayerPerceptronClassifier</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">185</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">MultilayerPerceptronClassifier</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">MultilayerPerceptronClassifier</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">94</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">Predictor</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Predictor</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">114</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">jdk</span><span class="o">.</span><span class="n">internal</span><span class="o">.</span><span class="n">reflect</span><span class="o">.</span><span class="n">NativeMethodAccessorImpl</span><span class="o">.</span><span class="n">invoke0</span><span class="p">(</span><span class="n">Native</span> <span class="n">Method</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">jdk</span><span class="o">.</span><span class="n">internal</span><span class="o">.</span><span class="n">reflect</span><span class="o">.</span><span class="n">NativeMethodAccessorImpl</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">NativeMethodAccessorImpl</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">62</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">jdk</span><span class="o">.</span><span class="n">internal</span><span class="o">.</span><span class="n">reflect</span><span class="o">.</span><span class="n">DelegatingMethodAccessorImpl</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">DelegatingMethodAccessorImpl</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">43</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">reflect</span><span class="o">.</span><span class="n">Method</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">Method</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">566</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">reflection</span><span class="o">.</span><span class="n">MethodInvoker</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">MethodInvoker</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">244</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">reflection</span><span class="o">.</span><span class="n">ReflectionEngine</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">ReflectionEngine</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">374</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">Gateway</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">Gateway</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">282</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">commands</span><span class="o">.</span><span class="n">AbstractCommand</span><span class="o">.</span><span class="n">invokeMethod</span><span class="p">(</span><span class="n">AbstractCommand</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">132</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">commands</span><span class="o">.</span><span class="n">CallCommand</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">CallCommand</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">79</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">ClientServerConnection</span><span class="o">.</span><span class="n">waitForCommands</span><span class="p">(</span><span class="n">ClientServerConnection</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">182</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">py4j</span><span class="o">.</span><span class="n">ClientServerConnection</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ClientServerConnection</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">106</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">Thread</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Thread</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">829</span><span class="p">)</span>
+<span class="n">Caused</span> <span class="n">by</span><span class="p">:</span> <span class="n">java</span><span class="o">.</span><span class="n">lang</span><span class="o">.</span><span class="n">OutOfMemoryError</span><span class="p">:</span> <span class="n">Java</span> <span class="n">heap</span> <span class="n">space</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">ann</span><span class="o">.</span><span class="n">DataStacker</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">stack</span><span class="err">$</span><span class="mi">3</span><span class="p">(</span><span class="n">Layer</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">662</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">ann</span><span class="o">.</span><span class="n">DataStacker</span><span class="err">$$</span><span class="n">Lambda</span><span class="err">$</span><span class="mi">4517</span><span class="o">/</span><span class="mh">0x0000000841a8c040</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Unknown</span> <span class="n">Source</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">Iterator</span><span class="err">$$</span><span class="n">anon</span><span class="err">$</span><span class="mf">10.</span><span class="n">next</span><span class="p">(</span><span class="n">Iterator</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">461</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">scala</span><span class="o">.</span><span class="n">collection</span><span class="o">.</span><span class="n">Iterator</span><span class="err">$$</span><span class="n">anon</span><span class="err">$</span><span class="mf">10.</span><span class="n">next</span><span class="p">(</span><span class="n">Iterator</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">461</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">putIterator</span><span class="p">(</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">224</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">memory</span><span class="o">.</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">putIteratorAsValues</span><span class="p">(</span><span class="n">MemoryStore</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">302</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">doPutIterator</span><span class="err">$</span><span class="mi">1</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1597</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="err">$$</span><span class="n">Lambda</span><span class="err">$</span><span class="mi">2338</span><span class="o">/</span><span class="mh">0x000000084104b840</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Unknown</span> <span class="n">Source</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">org</span><span class="err">$</span><span class="n">apache</span><span class="err">$</span><span class="n">spark</span><span class="err">$</span><span class="n">storage</span><span class="err">$</span><span class="n">BlockManager</span><span class="err">$$</span><span class="n">doPut</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1524</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">doPutIterator</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1588</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">getOrElseUpdate</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1389</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">storage</span><span class="o">.</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">getOrElseUpdateRDDBlock</span><span class="p">(</span><span class="n">BlockManager</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">1343</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">rdd</span><span class="o">.</span><span class="n">RDD</span><span class="o">.</span><span class="n">getOrCompute</span><span class="p">(</span><span class="n">RDD</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">379</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">rdd</span><span class="o">.</span><span class="n">RDD</span><span class="o">.</span><span class="n">iterator</span><span class="p">(</span><span class="n">RDD</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">329</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">ResultTask</span><span class="o">.</span><span class="n">runTask</span><span class="p">(</span><span class="n">ResultTask</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">93</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">TaskContext</span><span class="o">.</span><span class="n">runTaskWithListeners</span><span class="p">(</span><span class="n">TaskContext</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">166</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">scheduler</span><span class="o">.</span><span class="n">Task</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Task</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">141</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">Executor</span><span class="err">$</span><span class="n">TaskRunner</span><span class="o">.</span><span class="err">$</span><span class="n">anonfun</span><span class="err">$</span><span class="n">run</span><span class="err">$</span><span class="mi">4</span><span class="p">(</span><span class="n">Executor</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">620</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">Executor</span><span class="err">$</span><span class="n">TaskRunner</span><span class="err">$$</span><span class="n">Lambda</span><span class="err">$</span><span class="mi">2735</span><span class="o">/</span><span class="mh">0x00000008411f7040</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">Unknown</span> <span class="n">Source</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">tryWithSafeFinally</span><span class="p">(</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">64</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">tryWithSafeFinally</span><span class="err">$</span><span class="p">(</span><span class="n">SparkErrorUtils</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">61</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">Utils</span><span class="err">$</span><span class="o">.</span><span class="n">tryWithSafeFinally</span><span class="p">(</span><span class="n">Utils</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">94</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">org</span><span class="o">.</span><span class="n">apache</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">executor</span><span class="o">.</span><span class="n">Executor</span><span class="err">$</span><span class="n">TaskRunner</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Executor</span><span class="o">.</span><span class="n">scala</span><span class="p">:</span><span class="mi">623</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">concurrent</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="o">.</span><span class="n">runWorker</span><span class="p">(</span><span class="n">ThreadPoolExecutor</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">1128</span><span class="p">)</span>
+	<span class="n">at</span> <span class="n">java</span><span class="o">.</span><span class="n">base</span><span class="o">/</span><span class="n">java</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">concurrent</span><span class="o">.</span><span class="n">ThreadPoolExecutor</span><span class="err">$</span><span class="n">Worker</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ThreadPoolExecutor</span><span class="o">.</span><span class="n">java</span><span class="p">:</span><span class="mi">628</span><span class="p">)</span>
+	<span class="o">...</span> <span class="mi">1</span> <span class="n">more</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Obtener mejor modelo</span>
+<span class="n">best_model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">bestModel</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Mejores parámetros:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Layers: </span><span class="si">{</span><span class="n">best_model</span><span class="o">.</span><span class="n">getLayers</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Step Size: </span><span class="si">{</span><span class="n">best_model</span><span class="o">.</span><span class="n">getStepSize</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Max Iter: </span><span class="si">{</span><span class="n">best_model</span><span class="o">.</span><span class="n">getMaxIter</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Mejor ROC AUC (validación): </span><span class="si">{</span><span class="n">evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">train_prepared</span><span class="p">))</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Realizar predicciones en test</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Realizando predicciones en test...&quot;</span><span class="p">)</span>
+<span class="n">start_pred_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+<span class="n">predictions</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test_prepared</span><span class="p">)</span>
+
+<span class="n">predict_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_pred_time</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tiempo de predicción: </span><span class="si">{</span><span class="n">predict_time</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> segundos&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calcular métricas</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Calculando métricas...&quot;</span><span class="p">)</span>
+
+<span class="c1"># ROC AUC</span>
+<span class="n">roc_evaluator</span> <span class="o">=</span> <span class="n">BinaryClassificationEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">&quot;areaUnderROC&quot;</span><span class="p">)</span>
+<span class="n">roc_auc</span> <span class="o">=</span> <span class="n">roc_evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
+
+<span class="c1"># Accuracy</span>
+<span class="n">accuracy_evaluator</span> <span class="o">=</span> <span class="n">MulticlassClassificationEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">&quot;prediction&quot;</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">&quot;accuracy&quot;</span><span class="p">)</span>
+<span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
+
+<span class="c1"># Precision</span>
+<span class="n">precision_evaluator</span> <span class="o">=</span> <span class="n">MulticlassClassificationEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">&quot;prediction&quot;</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">&quot;weightedPrecision&quot;</span><span class="p">)</span>
+<span class="n">precision</span> <span class="o">=</span> <span class="n">precision_evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
+
+<span class="c1"># Recall</span>
+<span class="n">recall_evaluator</span> <span class="o">=</span> <span class="n">MulticlassClassificationEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">&quot;prediction&quot;</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">&quot;weightedRecall&quot;</span><span class="p">)</span>
+<span class="n">recall</span> <span class="o">=</span> <span class="n">recall_evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
+
+<span class="c1"># F1 Score</span>
+<span class="n">f1_evaluator</span> <span class="o">=</span> <span class="n">MulticlassClassificationEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">&quot;prediction&quot;</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">&quot;f1&quot;</span><span class="p">)</span>
+<span class="n">f1_score</span> <span class="o">=</span> <span class="n">f1_evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RESULTADOS FINALES&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Accuracy:  </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Precision: </span><span class="si">{</span><span class="n">precision</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Recall:    </span><span class="si">{</span><span class="n">recall</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;F1-score:  </span><span class="si">{</span><span class="n">f1_score</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ROC AUC:   </span><span class="si">{</span><span class="n">roc_auc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Matriz de confusión</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Matriz de Confusión:&quot;</span><span class="p">)</span>
+<span class="n">predictions</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="s2">&quot;prediction&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="s2">&quot;prediction&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mostrar algunas predicciones</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Muestra de predicciones:&quot;</span><span class="p">)</span>
+<span class="n">predictions</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="s2">&quot;prediction&quot;</span><span class="p">,</span> <span class="s2">&quot;probability&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Estadísticas de distribución de probabilidades</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Estadísticas de probabilidades:&quot;</span><span class="p">)</span>
+<span class="n">predictions</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;probability&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Crear diccionario de resultados</span>
+<span class="n">resultado</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;best_params&#39;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">&#39;layers&#39;</span><span class="p">:</span> <span class="n">best_model</span><span class="o">.</span><span class="n">getLayers</span><span class="p">(),</span>
+        <span class="s1">&#39;stepSize&#39;</span><span class="p">:</span> <span class="n">best_model</span><span class="o">.</span><span class="n">getStepSize</span><span class="p">(),</span>
+        <span class="s1">&#39;maxIter&#39;</span><span class="p">:</span> <span class="n">best_model</span><span class="o">.</span><span class="n">getMaxIter</span><span class="p">()</span>
+    <span class="p">},</span>
+    <span class="s1">&#39;train_time_sec&#39;</span><span class="p">:</span> <span class="n">train_time</span><span class="p">,</span>
+    <span class="s1">&#39;predict_time_sec&#39;</span><span class="p">:</span> <span class="n">predict_time</span><span class="p">,</span>
+    <span class="s1">&#39;metrics&#39;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">&#39;accuracy&#39;</span><span class="p">:</span> <span class="n">accuracy</span><span class="p">,</span>
+        <span class="s1">&#39;precision&#39;</span><span class="p">:</span> <span class="n">precision</span><span class="p">,</span>
+        <span class="s1">&#39;recall&#39;</span><span class="p">:</span> <span class="n">recall</span><span class="p">,</span>
+        <span class="s1">&#39;f1&#39;</span><span class="p">:</span> <span class="n">f1_score</span><span class="p">,</span>
+        <span class="s1">&#39;roc_auc&#39;</span><span class="p">:</span> <span class="n">roc_auc</span>
+    <span class="p">},</span>
+    <span class="s1">&#39;num_features&#39;</span><span class="p">:</span> <span class="n">num_features</span><span class="p">,</span>
+    <span class="s1">&#39;train_samples&#39;</span><span class="p">:</span> <span class="n">train_prepared</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span>
+    <span class="s1">&#39;test_samples&#39;</span><span class="p">:</span> <span class="n">test_prepared</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resumen de resultados:&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">resultado</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Limpiar cache</span>
+<span class="n">train_prepared</span><span class="o">.</span><span class="n">unpersist</span><span class="p">()</span>
+<span class="n">test_prepared</span><span class="o">.</span><span class="n">unpersist</span><span class="p">()</span>
+
+<span class="c1"># Detener SparkSession</span>
+<span class="n">spark</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="scikit-learn.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Scikit-learn</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daniel Meriño
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
